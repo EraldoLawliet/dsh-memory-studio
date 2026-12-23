@@ -1,0 +1,90 @@
+{
+  "name": "dsh-memory-studio",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "记忆工坊",
+      "en": "Memory Studio"
+    },
+    "icon": "archive",
+    "wants": [],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "compact-capsule",
+          "label": "记忆",
+          "icon": "summary",
+          "effect": {
+            "type": "open",
+            "page": "panel:force-compact"
+          }
+        }
+      ],
+      "panels": [
+        {
+          "id": "force-compact",
+          "title": "记忆工坊",
+          "icon": "archive",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ]
+        }
+      ]
+    }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": {
+      "default": "./client.js"
+    }
+  },
+  "description": "记忆工坊：压缩 / 导出 / 迁移 DSH 会话记忆（dsh-go 原生面板 + Harness 网页版）",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "plugin",
+    "memory",
+    "compaction",
+    "context",
+    "session"
+  ],
+  "author": "EraldoLawliet",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EraldoLawliet/dsh-memory-studio.git"
+  },
+  "homepage": "https://github.com/EraldoLawliet/dsh-memory-studio#readme",
+  "bugs": {
+    "url": "https://github.com/EraldoLawliet/dsh-memory-studio/issues"
+  },
+  "files": [
+    "lib/",
+    "client.js",
+    "cordis.patch.yml",
+    "tools/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
+}
